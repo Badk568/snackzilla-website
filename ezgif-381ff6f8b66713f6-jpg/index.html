@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnackZilla | Flamin' Hot Burger</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="fire-emoji">🔥</div>
+            <h1 class="loader-title">SnackZilla</h1>
+            <p class="loader-status">Stoking the coals...</p>
+            <div class="progress-bar-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div id="progress-text">0%</div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Snack<span>Zilla</span></a>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#animation-trigger">The Burger</a>
+                <a href="#menu">Menu</a>
+            </div>
+            <div class="nav-right">
+                <button class="cart-btn" id="cart-btn" aria-label="Open cart">
+                    <span class="cart-icon">&#128722;</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <a href="#menu" class="btn btn-primary nav-cta">ORDER NOW</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+            <span class="badge">Spicy Season is Here</span>
+            <h1 class="hero-title-logo">
+                <img src="snackzilla-logo.jpg" alt="SnackZilla" class="hero-logo">
+            </h1>
+            <p class="hero-subtitle">Prepare your tastebuds for the legendary SnackZilla Flamin' Hot Burger. Pure Angus beef meets scorching ghost pepper fire.</p>
+            <div class="hero-ctas">
+                <a href="#animation-trigger" class="btn btn-secondary">EXPLORE THE HEAT</a>
+                <a href="#menu" class="btn btn-primary">BITE IN NOW</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll to Grill</span>
+            <div class="mouse-icon">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll Animation Container -->
+    <div id="animation-trigger" class="scroll-container">
+        <div class="sticky-wrapper">
+            <canvas id="animation-canvas"></canvas>
+            <div class="vignette"></div>
+
+            <!-- Overlays that fade in/out based on scroll position -->
+            <div class="overlay-text active" id="overlay-1">
+                <h2>FLAME-GRILLED SEARING HEAT</h2>
+                <p>Cooked over open flame at 800°F. Searing in the juices and giving it that signature charred crunch.</p>
+            </div>
+            <div class="overlay-text" id="overlay-2">
+                <h2>100% BLACK ANGUS BEEF</h2>
+                <p>Coarse-ground premium cuts, seasoned with our secret spice rub. Thick, juicy, and packed with bold flavor.</p>
+            </div>
+            <div class="overlay-text" id="overlay-3">
+                <h2>MELTY PEPPER JACK CHEESE</h2>
+                <p>Spaced with red and green jalapeños. Melted to perfection over the sizzling patty for gooey goodness.</p>
+            </div>
+            <div class="overlay-text" id="overlay-4">
+                <h2>GHOST PEPPER SECRET SAUCE</h2>
+                <p>Infused with ghost peppers for a fiery kick that starts with sweet smoke and builds to a volcanic roar.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Showcase Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Monster Menu</span>
+                <h2>OUR MENU</h2>
+                <p>Fire-crushed bites and loaded rolls. Every item built to hit different.</p>
+            </div>
+
+            <!-- Burgers Category -->
+            <h3 class="menu-category-title">BURGERS</h3>
+            <div class="menu-grid">
+                <div class="menu-card" data-id="cheetos-smash" data-name="Cheetos Smash Chicken Burger" data-price="629" data-desc="Crispy chicken smash patty, molten cheese, crunched Cheetos, fiery mayo, lettuce in a toasted bun.">
+                    <div class="card-image-placeholder">🍔</div>
+                    <div class="card-content">
+                        <h3>Cheetos Smash Chicken Burger</h3>
+                        <p>Crispy chicken smash patty, molten cheese, crunched Cheetos, fiery mayo, lettuce in a toasted bun.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 629</span>
+                            <button class="btn-icon add-to-cart-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-id="double-trouble" data-name="Double Trouble Mutton Smash" data-price="720" data-desc="Double mutton patties, caramelized onions, melty cheese, spicy pickles, beast sauce.">
+                    <div class="card-image-placeholder">🍔</div>
+                    <div class="card-content">
+                        <h3>Double Trouble Mutton Smash</h3>
+                        <p>Double mutton patties, caramelized onions, melty cheese, spicy pickles, beast sauce.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 720</span>
+                            <button class="btn-icon add-to-cart-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-id="flamin-hot" data-name="Flamin' Hot Chicken Smash" data-price="570" data-desc="Dynamite-sauced chicken smash, lettuce, cheddar in a paratha roll/bun configuration.">
+                    <div class="card-image-placeholder">🍔</div>
+                    <div class="card-content">
+                        <h3>Flamin' Hot Chicken Smash</h3>
+                        <p>Dynamite-sauced chicken smash, lettuce, cheddar in a paratha roll/bun configuration.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 570</span>
+                            <button class="btn-icon add-to-cart-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monster Rolls Category -->
+            <h3 class="menu-category-title">MONSTER ROLLS</h3>
+            <div class="menu-grid">
+                <div class="menu-card" data-id="huncai-mutton" data-name="Huncai Mutton Rolla" data-price="720" data-desc="Slow, cooked mutton Hurdal style (spicy + smoky), wrapped in a crispy paratha.">
+                    <div class="card-image-placeholder">🌯</div>
+                    <div class="card-content">
+                        <h3>Huncai Mutton Rolla</h3>
+                        <p>Slow, cooked mutton Hurdal style (spicy + smoky), wrapped in a crispy paratha.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 720</span>
+                            <button class="btn-icon add-to-cart-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-id="lays-crunch" data-name="Lay's Crunch Chicken Roll" data-price="680" data-desc="Grilled chicken chunks, cheese sauce, crushed Lay's chips inside a crispy paratha roll.">
+                    <div class="card-image-placeholder">🌯</div>
+                    <div class="card-content">
+                        <h3>Lay's Crunch Chicken Roll</h3>
+                        <p>Grilled chicken chunks, cheese sauce, crushed Lay's chips inside a crispy paratha roll.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 680</span>
+                            <button class="btn-icon add-to-cart-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card" data-id="dynamite-chicken" data-name="Dynamite Chicken Rolla" data-price="570" data-desc="Spicy grilled chicken in zesty dynamite sauce, with lettuce and cheddar.">
+                    <div class="card-image-placeholder">🌯</div>
+                    <div class="card-content">
+                        <h3>Dynamite Chicken Rolla</h3>
+                        <p>Spicy grilled chicken in zesty dynamite sauce, with lettuce and cheddar.</p>
+                        <div class="card-footer">
+                            <span class="price">Rs. 570</span>
+                            <button class="btn-icon add-to-cart-btn">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spice Meter Section -->
+    <section id="spice-section" class="spice-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Choose Your Destiny</span>
+                <h2>THE SPICE METER</h2>
+                <p>How much fire can your tastebuds handle? Drag the slider to adjust your burger's heat index.</p>
+            </div>
+
+            <div class="spice-widget">
+                <div class="spice-display" id="spice-display-card">
+                    <div class="flame-particles" id="flame-particles"></div>
+                    <div class="spice-level-title" id="spice-level-title">SPICY</div>
+                    <div class="spice-scoville" id="spice-scoville">50,000 SHU</div>
+                    <p class="spice-description" id="spice-description">The standard SnackZilla heat. Warm, pleasant buzz with a kick that stays on your tongue.</p>
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="1" max="4" value="2" class="spice-slider" id="spice-slider">
+                    <div class="slider-labels">
+                        <span>Mild</span>
+                        <span>Spicy</span>
+                        <span>Insane</span>
+                        <span>Zilla Fire</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section id="checkout" class="checkout-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Almost There</span>
+                <h2>CHECKOUT</h2>
+                <p>Fill in your details and confirm your order. Fire-grilled food is on its way.</p>
+            </div>
+
+            <div class="checkout-layout">
+                <!-- Left: Form -->
+                <div class="checkout-form-side">
+
+                    <!-- 1. Personal Info -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="checkout-step-num">1</span>
+                            <h3>PERSONAL INFORMATION</h3>
+                        </div>
+                        <div class="checkout-card-body">
+                            <div class="checkout-row">
+                                <div class="checkout-field">
+                                    <span class="checkout-field-icon">&#9900;</span>
+                                    <input type="text" id="checkout-name" placeholder="Full Name" class="checkout-input">
+                                </div>
+                                <div class="checkout-field">
+                                    <span class="checkout-field-icon">&#9743;</span>
+                                    <input type="tel" id="checkout-phone" placeholder="03001234567" maxlength="11" inputmode="numeric" class="checkout-input">
+                                </div>
+                            </div>
+                            <div class="checkout-field">
+                                <span class="checkout-field-icon">&#9993;</span>
+                                <input type="email" id="checkout-email" placeholder="Email Address (Optional)" class="checkout-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Delivery Address -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="checkout-step-num">2</span>
+                            <h3>DELIVERY ADDRESS</h3>
+                            <span class="checkout-edit-link" id="checkout-edit-location">EDIT</span>
+                        </div>
+                        <div class="checkout-card-body">
+                            <div class="checkout-address-display" id="checkout-address-display">
+                                <span class="checkout-address-icon">&#128205;</span>
+                                <span id="checkout-delivery-address">No address selected</span>
+                            </div>
+                            <div id="checkout-map" class="checkout-map"></div>
+                            <div class="checkout-coords" id="checkout-coords">
+                                <span class="checkout-coords-label">&#128204; Coordinates:</span>
+                                <span class="checkout-coords-value" id="checkout-coords-value">Click on the map to select location</span>
+                            </div>
+                            <div class="checkout-field">
+                                <input type="text" id="checkout-house" placeholder="Apartment / House / Office No." class="checkout-input">
+                            </div>
+                            <div class="checkout-field">
+                                <input type="text" id="checkout-street" placeholder="Street Name / Landmarks" class="checkout-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Special Instructions -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-header">
+                            <span class="checkout-step-num">3</span>
+                            <h3>SPECIAL INSTRUCTIONS</h3>
+                        </div>
+                        <div class="checkout-card-body">
+                            <textarea id="checkout-instructions" class="checkout-textarea" placeholder="Any special requests? (e.g. extra spicy, no onions...)" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Summary -->
+                <div class="checkout-summary-side">
+                    <div class="checkout-summary-card">
+                        <h3 class="checkout-summary-title">PAYMENT SUMMARY</h3>
+                        <div class="checkout-summary-items" id="checkout-summary-items"></div>
+                        <div class="checkout-summary-divider"></div>
+                        <div class="checkout-summary-row">
+                            <span>Items Total</span>
+                            <span id="checkout-items-total">Rs. 0</span>
+                        </div>
+                        <div class="checkout-summary-row">
+                            <span id="checkout-tax-label">Tax (15%)</span>
+                            <span id="checkout-tax">Rs. 0</span>
+                        </div>
+                        <div class="checkout-summary-row">
+                            <span>Delivery Fee</span>
+                            <span id="checkout-delivery-fee">Rs. 150</span>
+                        </div>
+                        <div class="checkout-summary-divider"></div>
+                        <div class="checkout-summary-row checkout-summary-grand">
+                            <span>TOTAL PAYABLE</span>
+                            <span id="checkout-grand-total">Rs. 0</span>
+                        </div>
+
+                        <div class="checkout-payment-badge">
+                            <span class="checkout-payment-icon">&#128176;</span>
+                            <span>Cash on Delivery</span>
+                        </div>
+
+                        <button class="checkout-confirm-btn" id="checkout-confirm-btn">
+                            CONFIRM ORDER <span class="checkout-confirm-arrow">&#8250;</span>
+                        </button>
+
+                        <p class="checkout-error-message" id="checkout-error-message"></p>
+
+                        <p class="checkout-secure-text">&#128274; Your order is secure and encrypted</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">Snack<span>Zilla</span></a>
+                <p>Feeding the beast since 2026. Made with premium flame-grilled ingredients.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#hero">Home</a>
+                <a href="#animation-trigger">The Burger</a>
+                <a href="#menu">Menu</a>
+                <a href="#checkout">Order</a>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="#">FB</a>
+                    <a href="#">IG</a>
+                    <a href="#">TW</a>
+                    <a href="#">YT</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SnackZilla. All Rights Reserved. Dangerously spicy.</p>
+        </div>
+    </footer>
+
+    <!-- Delivery Location Modal -->
+    <div id="location-modal" class="location-modal">
+        <div class="location-card">
+            <div class="location-header">
+                <div class="location-header-left">
+                    <h2>DELIVERY LOCATION</h2>
+                    <p><span class="loc-pin">&#9906;</span> SELECT YOUR AREA</p>
+                </div>
+                <div class="location-header-right">
+                    <div class="locating-badge" id="locating-badge">
+                        <div class="locating-spinner"></div>
+                        LOCATING...
+                    </div>
+                    <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">&#10005;</button>
+                </div>
+            </div>
+
+            <div class="delivering-to-box">
+                <div class="delivering-to-label">&#9679; DELIVERING TO</div>
+                <div class="delivering-to-value">
+                    <span class="loc-icon">&#9906;</span>
+                    <span id="delivering-to-text">Not selected yet</span>
+                </div>
+            </div>
+
+            <div class="order-type-toggle">
+                <button class="toggle-btn active" id="toggle-delivery">&#128661; DELIVERY</button>
+                <button class="toggle-btn" id="toggle-pickup">&#128722; PICKUP</button>
+            </div>
+
+            <p class="login-hint"><a href="#">Login</a> to save your address for faster checkout.</p>
+
+            <div class="modal-field" id="city-field">
+                <div class="modal-field-content">
+                    <div class="modal-field-label">CITY</div>
+                    <div class="modal-field-value" id="city-display">Select</div>
+                </div>
+                <span class="modal-field-arrow">&#8250;</span>
+            </div>
+
+            <div class="modal-field" id="area-field" style="display:none;">
+                <div class="modal-field-content">
+                    <div class="modal-field-label">AREA</div>
+                    <div class="modal-field-value" id="area-display">Select area</div>
+                </div>
+                <span class="modal-field-arrow">&#8250;</span>
+            </div>
+
+            <div class="modal-field" id="phone-field">
+                <span class="modal-field-icon">&#9743;</span>
+                <div class="modal-field-content">
+                    <div class="modal-field-label">PHONE NUMBER</div>
+                    <input type="tel" class="modal-phone-input" id="modal-phone" placeholder="e.g. 03001234567" maxlength="11" inputmode="numeric" pattern="[0-9]*">
+                </div>
+            </div>
+
+            <button class="save-location-btn" id="save-location-btn">&#9992; SAVE LOCATION</button>
+
+            <button class="clear-location-btn" id="clear-location-btn">&#10005; CLEAR LOCATION</button>
+
+            <div class="modal-footer-badges">
+                <div class="modal-badge">
+                    <div class="badge-main">OPEN</div>
+                    <div class="badge-main badge-yellow">24/7</div>
+                </div>
+                <div class="modal-badge-divider">|</div>
+                <div class="modal-badge modal-badge-delivery">
+                    <span class="badge-clock">&#9201;</span>
+                    <div>
+                        <div class="badge-main"><span class="badge-number">30</span><span class="badge-unit">mins</span></div>
+                        <div class="badge-sub">DELIVERY</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Slide-Out Panel -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <div id="cart-panel" class="cart-panel">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="cart-clear-btn" id="cart-clear-btn">Clear cart</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty" id="cart-empty">
+                <span class="cart-empty-icon">&#128722;</span>
+                <p>Your cart is empty</p>
+                <span class="cart-empty-sub">Add items from the menu to get started</span>
+            </div>
+        </div>
+        <div class="cart-suggestions" id="cart-suggestions">
+            <h3 class="cart-suggestions-title">You might also like</h3>
+            <div class="cart-suggestions-strip" id="cart-suggestions-strip"></div>
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display:none;">
+            <div class="cart-payment-toggle" id="cart-payment-toggle">
+                <span class="cart-payment-label">Payment</span>
+                <div class="cart-payment-options">
+                    <button class="cart-payment-btn active" id="payment-cash" type="button">
+                        <span class="cart-payment-btn-icon">&#128176;</span> Cash
+                    </button>
+                    <button class="cart-payment-btn" id="payment-card" type="button">
+                        <span class="cart-payment-btn-icon">&#128179;</span> Card
+                    </button>
+                </div>
+            </div>
+            <div class="cart-summary">
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">Rs. 0</span>
+                </div>
+                <div class="cart-summary-row cart-summary-tax">
+                    <span id="cart-tax-label">Incl. Tax (15%)</span>
+                    <span id="cart-tax">Rs. 0</span>
+                </div>
+                <div class="cart-summary-row cart-summary-delivery">
+                    <span>Delivery Charges</span>
+                    <span id="cart-delivery">Rs. 150</span>
+                </div>
+                <div class="cart-summary-row cart-summary-total">
+                    <span>Grand Total</span>
+                    <span id="cart-total">Rs. 0</span>
+                </div>
+            </div>
+            <button class="cart-checkout-btn" id="cart-checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Floating Cart Bar (bottom) -->
+    <div id="floating-cart-bar" class="floating-cart-bar" style="display:none;">
+        <div class="floating-cart-left">
+            <span class="floating-cart-icon">&#128722;</span>
+            <span id="floating-cart-total">Rs. 0</span>
+        </div>
+        <button class="floating-cart-view" id="floating-cart-view">View Cart &#8250;</button>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923048373838" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" fill="#fff" width="28" height="28">
+            <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5 1.132 6.744 3.058 9.374L1.054 31.2l6.064-1.958A15.907 15.907 0 0 0 16.004 32C24.826 32 32 24.822 32 16S24.826 0 16.004 0zm9.302 22.594c-.39 1.1-1.93 2.014-3.15 2.28-.834.18-1.924.322-5.596-1.202-4.698-1.948-7.716-6.72-7.948-7.034-.224-.314-1.86-2.484-1.86-4.736 0-2.25 1.18-3.354 1.6-3.82.39-.464.924-.612 1.23-.612.31 0 .614.002.882.016.282.014.658-.106 1.02.778.39.958 1.332 3.242 1.448 3.478.116.236.232.544.07.858-.158.336-.296.544-.554.84-.258.296-.512.622-.73.834-.236.236-.476.49-.204.944.272.454 1.208 1.99 2.596 3.224 1.784 1.588 3.16 2.14 3.74 2.374.444.18.702.15.96-.09.258-.236 1.098-1.28 1.39-1.734.29-.454.582-.378 .99-.226.414.15 2.62 1.234 3.07 1.46.448.226.748.34.858.528.11.188.11 1.09-.28 2.19z"/>
+        </svg>
+    </a>
+
+    <!-- Phone Call Floating Button -->
+    <a href="tel:+923048373838" class="phone-float" aria-label="Call us">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+    </a>
+
+    <!-- Checkout Success Overlay -->
+    <div id="checkout-success" class="checkout-success-overlay">
+        <div class="checkout-success-card">
+            <div class="checkout-success-emoji">&#127881;</div>
+            <h2>ORDER CONFIRMED!</h2>
+            <p>Your Flamin' Hot meal is being prepared and will arrive in approximately 30 minutes. Brace yourself for the heat!</p>
+            <button class="checkout-success-btn" id="checkout-success-btn">BACK TO MENU</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
